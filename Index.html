@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gliph Works</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+      background: #5f4bb6;
+      color: white;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 60px;
+      opacity: 0.9;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+      color: #444;
+    }
+
+    /* Slide horizontal untuk highlight */
+    .highlight {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 15px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+
+    .highlight img {
+      min-width: 300px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+      scroll-snap-align: start;
+      transition: transform 0.3s;
+    }
+
+    .highlight img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Gallery grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Floating Menu Button (bola melayang) */
+    .menu-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: #5f4bb6;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+      transition: transform 0.3s;
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Ikon 3 garis (burger) */
+    .burger {
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .burger span {
+      display: block;
+      width: 100%;
+      height: 4px;
+      background: white;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* Dropdown Menu (sembunyi dulu) */
+    .dropdown {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 220px;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .dropdown.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px;
+      color: #333;
+      text-decoration: none;
+      font-size: 1rem;
+      border-bottom: 1px solid #eee;
+      transition: background 0.2s;
+    }
+
+    .dropdown a:hover {
+      background: #f5f5f5;
+      color: #5f4bb6;
+    }
+
+    .dropdown a:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gliph Works</h1>
+    <p>Kreasi digital, fotografi & desain grafis</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Highlight Karya Terbaru -->
+    <section>
+      <h2>Highlight Karya</h2>
+      <div class="highlight">
+        <img src="https://via.placeholder.com/300x220/7b68ee/ffffff?text=Highlight+1" alt="Highlight 1" />
+        <img src="https://via.placeholder.com/300x220/4169e1/ffffff?text=Highlight+2" alt="Highlight 2" />
+        <img src="https://via.placeholder.com/300x220/8a2be2/ffffff?text=Highlight+3" alt="Highlight 3" />
+        <img src="https://via.placeholder.com/300x220/00ced1/ffffff?text=Highlight+4" alt="Highlight 4" />
+        <img src="https://via.placeholder.com/300x220/ff69b4/ffffff?text=Highlight+5" alt="Highlight 5" />
+      </div>
+    </section>
+
+    <!-- Digital Art -->
+    <section id="digital-art">
+      <h2>Digital Art</h2>
+      <div class="gallery">
+        <img src="https://via.placeholder.com/300x200/ff69b4/ffffff?text=Digital+Art+1" alt="Digital Art 1" />
+        <img src="https://via.placeholder.com/300x200/da70d6/ffffff?text=Digital+Art+2" alt="Digital Art 2" />
+        <img src="https://via.placeholder.com/300x200/ba55d3/ffffff?text=Digital+Art+3" alt="Digital Art 3" />
+        <img src="https://via.placeholder.com/300x200/9370db/ffffff?text=Digital+Art+4" alt="Digital Art 4" />
+      </div>
+    </section>
+
+    <!-- Photography -->
+    <section id="photography">
+      <h2>Photography</h2>
+      <div class="gallery">
+        <img src="https://via.placeholder.com/300x200/20b2aa/ffffff?text=Photo+1" alt="Photo 1" />
+        <img src="https://via.placeholder.com/300x200/32cd32/ffffff?text=Photo+2" alt="Photo 2" />
+        <img src="https://via.placeholder.com/300x200/3cb371/ffffff?text=Photo+3" alt="Photo 3" />
+        <img src="https://via.placeholder.com/300x200/00fa9a/ffffff?text=Photo+4" alt="Photo 4" />
+      </div>
+    </section>
+
+    <!-- Graphic Design -->
+    <section id="graphic-design">
+      <h2>Graphic Design / Poster</h2>
+      <div class="gallery">
+        <img src="https://via.placeholder.com/300x200/ff4500/ffffff?text=Poster+1" alt="Poster 1" />
+        <img src="https://via.placeholder.com/300x200/ff6347/ffffff?text=Poster+2" alt="Poster 2" />
+        <img src="https://via.placeholder.com/300x200/ff7f50/ffffff?text=Poster+3" alt="Poster 3" />
+        <img src="https://via.placeholder.com/300x200/ff8c00/ffffff?text=Poster+4" alt="Poster 4" />
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating Menu Button -->
+  <div class="menu-btn" id="menuBtn">
+    <div class="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- Dropdown Navigation -->
+  <div class="dropdown" id="dropdownMenu">
+    <a href="#digital-art">🎨 Digital Art</a>
+    <a href="#photography">📸 Photography</a>
+    <a href="#graphic-design">🖌️ Graphic Design</a>
+  </div>
+
+  <script>
+    // Script untuk buka/tutup menu
+    const menuBtn = document.getElementById('menuBtn');
+    const dropdown = document.getElementById('dropdownMenu');
+
+    menuBtn.addEventListener('click', () => {
+      dropdown.classList.toggle('show');
+    });
+
+    // Tutup menu jika klik di luar
+    window.addEventListener('click', (e) => {
+      if (!menuBtn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('show');
+      }
+    });
+  </script>
+
+</body>
+</html>
